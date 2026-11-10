@@ -1,16 +1,3 @@
-"""
-TripEase – Personal Travel Planner
-Milestone #1 Main Program (CLI version)
-
-User Stories implemented:
-1. Create Trip
-2. View Trip List
-3. Add Destination
-+ Edit Trip & Delete Trip
-
-Inclusivity Heuristics are reflected throughout (see comments).
-Quality attributes: Usability, Reliability (JSON persistence), Maintainability (small functions).
-"""
 
 import json
 import os
@@ -19,7 +6,6 @@ from datetime import datetime
 DATA_FILE = "trips.json"
 
 
-# ---------- Data helpers (Maintainability: short focused functions) ----------
 def load_trips():
     """Load trips from JSON. Returns empty list if file missing or corrupt."""
     if not os.path.exists(DATA_FILE):
@@ -33,7 +19,6 @@ def load_trips():
 
 
 def save_trips(trips):
-    """Persist trips to JSON (Reliability)."""
     with open(DATA_FILE, "w") as f:
         json.dump(trips, f, indent=2)
 
@@ -47,9 +32,9 @@ def make_trip(name, start, end):
     }
 
 
-# ---------- UI helpers (Usability + IH) ----------
+
 def banner():
-    # IH#1 – Explain benefits
+
     print("\n" + "=" * 55)
     print("  TripEase – Personal Travel Planner")
     print("  Organize trips with less stress")
@@ -57,7 +42,7 @@ def banner():
 
 
 def show_main_menu():
-    # IH#6 – Explicit path / clear next actions
+
     print("\nMain Menu")
     print("  1. View Trip List")
     print("  2. Create New Trip")
@@ -68,7 +53,7 @@ def show_main_menu():
 
 
 def view_trip_list(trips):
-    # IH#3 – Only show name + dates; detail on demand
+
     print("\n--- My Trips ---")
     if not trips:
         print("No trips yet – create your first trip!")
@@ -79,7 +64,7 @@ def view_trip_list(trips):
 
 
 def create_trip(trips):
-    # IH#1 – Benefit text
+
     print("\n--- Create a New Trip ---")
     print("A trip needs a name and dates so you can later add destinations.")
     print("(Cancel at any time by typing 'cancel')")
@@ -99,7 +84,7 @@ def create_trip(trips):
         print("Cancelled – nothing saved.")
         return
 
-    # Simple validation (IH#8 – help tinkerers be careful)
+
     if end < start:
         print("End date is before start date. Please try again.")
         return
@@ -140,7 +125,7 @@ def open_trip(trips):
         print("  e. Edit Trip details")
         print("  d. Delete this Trip")
         print("  b. Back to main menu")
-        # IH#5 – clear backtracking option always visible
+
 
         cmd = input("Choice: ").strip().lower()
         if cmd == "b":
@@ -152,7 +137,7 @@ def open_trip(trips):
             edit_trip(trip)
             save_trips(trips)
         elif cmd == "d":
-            # IH#8 – confirmation before destructive action
+
             confirm = input("Are you sure? This will permanently remove the trip and its destinations (y/n): ").strip().lower()
             if confirm == "y":
                 trips.pop(idx)
@@ -166,7 +151,7 @@ def open_trip(trips):
 
 
 def add_destination(trip):
-    # IH#3 – form appears only when requested
+
     print("\nAdd Destination (type 'cancel' to abort)")
     dest = input("Destination name: ").strip()
     if dest.lower() == "cancel" or not dest:
@@ -200,7 +185,6 @@ def edit_trip(trip):
 
 
 def show_help():
-    # IH#6 – explicit path / instructions
     print("\n--- Help / About ---")
     print("TripEase helps you organize personal trips.")
     print("1. Create a trip with a name and dates.")
