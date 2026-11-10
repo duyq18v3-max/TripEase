@@ -1,10 +1,4 @@
-"""
-TripEase – Personal Travel Planner
-Milestone #1 Main Program (simple Tkinter GUI)
-
-Implements the same three user stories + Edit/Delete.
-All 8 Inclusivity Heuristics are reflected in the UI.
-"""
+=
 
 import json
 import os
@@ -39,20 +33,20 @@ class TripEaseApp(tk.Tk):
         self.trips = load_trips()
         self.selected_index = None
 
-        # ---- Header (IH#1 benefit text) ----
+
         header = ttk.Frame(self, padding=10)
         header.pack(fill="x")
         ttk.Label(header, text="TripEase", font=("Helvetica", 18, "bold")).pack(side="left")
         ttk.Label(header, text="  Organize trips with less stress",
                   font=("Helvetica", 11, "italic")).pack(side="left")
 
-        # ---- Main content area ----
+
         self.container = ttk.Frame(self, padding=10)
         self.container.pack(fill="both", expand=True)
 
         self.show_home()
 
-    # ---------- Screens ----------
+
     def clear(self):
         for w in self.container.winfo_children():
             w.destroy()
@@ -61,7 +55,7 @@ class TripEaseApp(tk.Tk):
         self.clear()
         self.selected_index = None
 
-        # IH#6 explicit actions
+
         btn_frame = ttk.Frame(self.container)
         btn_frame.pack(fill="x", pady=(0, 10))
         ttk.Button(btn_frame, text="+ Create New Trip",
@@ -71,7 +65,7 @@ class TripEaseApp(tk.Tk):
 
         ttk.Label(self.container, text="My Trips", font=("Helvetica", 12, "bold")).pack(anchor="w")
 
-        # List (IH#3 – compact info)
+
         self.listbox = tk.Listbox(self.container, height=12, font=("Helvetica", 11))
         self.listbox.pack(fill="both", expand=True, pady=5)
         self.listbox.bind("<Double-Button-1>", lambda e: self.open_selected())
@@ -87,7 +81,7 @@ class TripEaseApp(tk.Tk):
 
     def show_create(self):
         self.clear()
-        # IH#1 benefit
+
         ttk.Label(self.container, text="Create a New Trip",
                   font=("Helvetica", 14, "bold")).pack(anchor="w")
         ttk.Label(self.container,
@@ -126,7 +120,6 @@ class TripEaseApp(tk.Tk):
 
         btn_row = ttk.Frame(self.container)
         btn_row.pack(pady=15)
-        # IH#5 / IH#2 – Cancel costs nothing
         ttk.Button(btn_row, text="Save Trip", command=save).pack(side="left", padx=5)
         ttk.Button(btn_row, text="Cancel", command=self.show_home).pack(side="left", padx=5)
 
@@ -147,7 +140,7 @@ class TripEaseApp(tk.Tk):
         ttk.Label(self.container,
                   text=f"{trip['start']} – {trip['end']}").pack(anchor="w", pady=(0, 8))
 
-        # Edit / Delete (IH#4 familiar placement, IH#8 red-ish warning via messagebox)
+
         action = ttk.Frame(self.container)
         action.pack(fill="x", pady=5)
         ttk.Button(action, text="Edit Trip", command=self.edit_trip).pack(side="left", padx=(0, 6))
@@ -166,7 +159,7 @@ class TripEaseApp(tk.Tk):
         ttk.Button(self.container, text="+ Add Destination",
                    command=self.add_destination).pack(pady=8)
 
-        # IH#5 backtracking
+
         ttk.Button(self.container, text="← Back to Trip List",
                    command=self.show_home).pack(pady=5)
 
@@ -196,7 +189,7 @@ class TripEaseApp(tk.Tk):
         self.show_detail()
 
     def delete_trip(self):
-        # IH#8 – confirmation
+
         if messagebox.askyesno("Confirm Delete",
                                "Are you sure? This will permanently remove the trip and its destinations."):
             self.trips.pop(self.selected_index)
