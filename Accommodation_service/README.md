@@ -245,3 +245,35 @@ directly with the microservice.
 
 The Main Program and microservice run in separate
 processes without direct function calls.
+
+## Testing
+
+Start the Accommodation Management Microservice:
+
+```bash
+python3 accommodation_service.py
+```
+
+Open a separate terminal and run:
+
+```bash
+python3 test_accommodation.py
+```
+
+The test program verifies:
+
+1. Microservice health status.
+2. Accommodation creation.
+3. Accommodation retrieval.
+4. Missing required information.
+5. Accommodation deletion.
+6. Successful removal of accommodation records.
+7. Handling of nonexistent accommodation records.
+
+The test program communicates with the microservice
+through HTTP requests and JSON responses without
+direct function calls.
+
+Expected result:
+
+ALL 7 ACCOMMODATION TESTS PASSED
